@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import api, { getApiError } from "../api";
+import api, { getApiError, BACKEND_ROOT_URL } from "../api";
 import CompanySidebar from "./CompanySidebar";
 
 const StudentResumeList = () => {
@@ -44,7 +44,7 @@ const StudentResumeList = () => {
                   <td>{application.job_title}</td>
                   <td>
                     {application.resume_url ? (
-                      <a className="btn-view" href={`http://localhost:8000/${application.resume_url}`} target="_blank" rel="noreferrer">
+                      <a className="btn-view" href={`${BACKEND_ROOT_URL}/${application.resume_url}`} target="_blank" rel="noreferrer">
                         View Resume
                       </a>
                     ) : (
