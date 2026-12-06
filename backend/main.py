@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-
+import os
 from api.routes import auth, resumes, users
 from api.routes.applications import router as applications_router
 from api.routes.communications import router as communications_router
@@ -16,7 +16,7 @@ from api.ai_routes import router as ai_router
 
 
 app = FastAPI(title=settings.PROJECT_NAME)
-
+os.makedirs("uploads", exist_ok=True)
 app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 app.add_middleware(
     CORSMiddleware,
