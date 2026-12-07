@@ -14,7 +14,7 @@
 // };
 
 // export default Chat;
-
+import "../Chat.css";
 import { useEffect, useRef, useState } from "react";
 import api, { getApiError } from "../api";
 import CompanySidebar from "./CompanySidebar";
@@ -117,7 +117,7 @@ const Chat = () => {
           position: "fixed",
           top: 0,
           bottom: 0,
-          left: SIDEBAR_WIDTH,
+          // left: SIDEBAR_WIDTH,
           right: 0,
           display: "flex",
           zIndex: 10,

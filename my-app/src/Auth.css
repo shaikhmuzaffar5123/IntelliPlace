@@ -744,7 +744,26 @@ h2 {
   letter-spacing: 0.5px;
   color: #cbd5e1;
 }
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
 
+.input-wrapper input {
+  width: 100%;
+  padding-right: 45px;
+  box-sizing: border-box;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 18px;
+  user-select: none;
+}
 .input-wrapper {
   display: flex;
   align-items: center;

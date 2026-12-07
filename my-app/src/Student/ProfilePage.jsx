@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-
+import Sidebar from "./Sidebar";
 import api, { getApiError } from "../api";
 
 function ProfilePage() {
@@ -110,6 +110,8 @@ function ProfilePage() {
   };
 
   return (
+   <div className="dashboard-container">
+    <Sidebar />
     <div className="profile-container">
       <h2>Student Profile</h2>
 
@@ -203,6 +205,7 @@ function ProfilePage() {
           </div>
         </div>
       )}
+    </div>
     </div>
   );
 }

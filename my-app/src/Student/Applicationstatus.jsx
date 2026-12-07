@@ -41,7 +41,7 @@ const ApplicationStatus = () => {
     <>
       <Sidebar />
 
-      <div className="app-container">
+      <div className="app-container application-page">
         <h2 className="title">My Applications</h2>
 
         <div className="controls">

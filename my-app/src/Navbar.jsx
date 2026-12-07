@@ -1,8 +1,9 @@
 import { Link, useNavigate } from "react-router-dom";
-
+import { useState } from "react";
 import { clearAuthSession, dashboardPathForRole, useAuthState } from "./auth";
 
 const Navbar = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
   const navigate = useNavigate();
   const { user, isAuthenticated } = useAuthState();
 
@@ -48,7 +49,50 @@ const Navbar = () => {
             </Link>
           )}
         </div>
+        <button
+          className="mobile-toggle"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation menu"
+        >
+          {menuOpen ? "✕" : "☰"}
+        </button>
       </div>
+      {menuOpen && (
+        <div className="mobile-menu">
+          <Link to="/internship" onClick={() => setMenuOpen(false)}>
+            Internships
+          </Link>
+
+          <Link to="/AiAssistant" onClick={() => setMenuOpen(false)}>
+            AI- Assistant⚡
+          </Link>
+
+          {isAuthenticated && (
+            <Link to={dashboardPath} onClick={() => setMenuOpen(false)}>
+              Dashboard
+            </Link>
+          )}
+
+          <Link to="/feedback" onClick={() => setMenuOpen(false)}>
+            Feedback
+          </Link>
+
+          {isAuthenticated ? (
+            <button
+              onClick={() => {
+                handleLogout();
+                setMenuOpen(false);
+              }}
+            >
+              Logout
+            </button>
+          ) : (
+            <Link to="/login" onClick={() => setMenuOpen(false)}>
+              Sign In
+            </Link>
+          )}
+        </div>
+      )}
     </nav>
   );
 };

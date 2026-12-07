@@ -16,7 +16,7 @@ const Register = () => {
   });
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-
+  const [showPassword, setShowPassword] = useState(false);
   const handleChange = (event) => {
     setForm((current) => ({
       ...current,
@@ -111,13 +111,21 @@ const Register = () => {
               <label>PASSWORD</label>
               <div className="input-wrapper">
                 <input
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   name="password"
                   value={form.password}
                   onChange={handleChange}
                   minLength={6}
                   required
                 />
+
+                <span
+                  className="password-toggle"
+                  onClick={() => setShowPassword(!showPassword)}
+                  style={{ cursor: "pointer" }}
+                >
+                  {showPassword ? "🙈" : "👁️"}
+                </span>
               </div>
             </div>
 

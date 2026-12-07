@@ -38,7 +38,6 @@ const StudentDashboard = () => {
   return (
     <div className="dashboard-container">
       <Sidebar />
-
       <div className="dashboard-content">
         <div className="welcome-card">
           <h1>Welcome, {state.studentName}</h1>
